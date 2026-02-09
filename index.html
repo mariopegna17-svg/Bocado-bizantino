@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Carteles Medievales - Bocado Bizantino</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Georgia", serif;
+      background: #2b1b10;
+      color: #f5e6c8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      width: 100%;
+      background: #4b2e16;
+      padding: 15px 0;
+      text-align: center;
+      border-bottom: 3px solid #c9a15b;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    nav {
+      margin-top: 10px;
+    }
+
+    nav button {
+      background: #c9a15b;
+      border: 2px solid #f5e6c8;
+      color: #2b1b10;
+      padding: 8px 16px;
+      margin: 0 5px;
+      cursor: pointer;
+      font-weight: bold;
+      text-transform: uppercase;
+      border-radius: 4px;
+    }
+
+    nav button.active {
+      background: #f5e6c8;
+      color: #2b1b10;
+    }
+
+    main {
+      max-width: 900px;
+      width: 100%;
+      padding: 30px 20px 50px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .cartel {
+      display: none;
+      background: radial-gradient(circle at top, #5b3a1f 0, #2b1b10 60%);
+      border: 6px solid #c9a15b;
+      border-radius: 10px;
+      padding: 30px;
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.7);
+      text-align: center;
+    }
+
+    .cartel.activo {
+      display: block;
+    }
+
+    .cartel h2 {
+      font-size: 2rem;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      border-bottom: 2px solid #c9a15b;
+      display: inline-block;
+      padding-bottom: 5px;
+    }
+
+    .cartel--titulo-grande h2 {
+      font-size: 4rem;
+      letter-spacing: 8px;
+      border: none;
+      margin: 0;
+      padding: 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Tablón de Bocado Bizantino</h1>
+    <nav>
+      <button class="active" data-cartel="cartel1">Historia del Queso</button>
+      <button data-cartel="cartel2">Historia de los Frutos Secos</button>
+      <button data-cartel="cartel3">Bocado Bizantino</button>
+      <button data-cartel="cartel4">Montadito Bizantino</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Cartel 1 -->
+    <section id="cartel1" class="cartel activo">
+      <h2>La Historia del Queso</h2>
+      <p>
+        En las mesas de la Edad Media, el queso era un tesoro cotidiano. 
+        Nacido de la necesidad de conservar la leche, se elaboraba en monasterios, 
+        granjas y castillos, cada región guardando celosamente sus secretos.
+      </p>
+      <p>
+        Los monjes perfeccionaron técnicas de curación y salado, creando ruedas 
+        robustas que podían viajar en caravanas y alimentar a viajeros, soldados 
+        y campesinos.
+      </p>
+    </section>
+
+    <!-- Cartel 2 -->
+    <section id="cartel2" class="cartel">
+      <h2>La Historia de los Frutos Secos</h2>
+      <p>
+        Almendras, nueces, avellanas y pistachos viajaban en sacos de tela por 
+        rutas comerciales que unían oriente y occidente. En la Edad Media, 
+        los frutos secos eran un lujo duradero, fáciles de transportar y 
+        capaces de resistir largos inviernos.
+      </p>
+      <p>
+        Se mezclaban con miel, especias y vinos dulces para crear manjares dignos 
+        de banquetes reales.
+      </p>
+    </section>
+
+    <!-- Cartel 3: SOLO título -->
+    <section id="cartel3" class="cartel cartel--titulo-grande">
+      <h2>Bocado Bizantino</h2>
+    </section>
+
+    <!-- Cartel 4: Montadito Bizantino -->
+    <section id="cartel4" class="cartel">
+      <h2>Montadito Bizantino</h2>
+      <p>
+        Cuenta la tradición que un comerciante mezcló huevos con cebolla y otras raíces del campo, 
+        cuajándolos al fuego y sirviéndolos sobre pan de hogaza. Era una comida apreciada por su 
+        sencillez y por dar fuerzas a mercaderes y caminantes durante largas jornadas.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    const botones = document.querySelectorAll("nav button");
+    const carteles = document.querySelectorAll(".cartel");
+
+    botones.forEach(boton => {
+      boton.addEventListener("click", () => {
+        botones.forEach(b => b.classList.remove("active"));
+        boton.classList.add("active");
+
+        const idCartel = boton.getAttribute("data-cartel");
+        carteles.forEach(c => {
+          c.classList.remove("activo");
+          if (c.id === idCartel) c.classList.add("activo");
+        });
+      });
+    });
+  </script>
+</body>
+</html>
